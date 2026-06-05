@@ -55,7 +55,7 @@ import           GHC                  as Ghc
     , LexicalFixity(Prefix)
     , Located
     , LocatedN
-    , ModIface_(mi_anns, mi_exports, mi_globals, mi_module)
+    , ModIface_(mi_anns, mi_exports, mi_module)
     , ModLocation(ml_hs_file)
     , ModSummary(ms_hspp_file, ms_hspp_opts, ms_location, ms_mod)
     , Module
@@ -118,7 +118,6 @@ import           GHC                  as Ghc
     , mkModuleName
     , mkSrcLoc
     , mkSrcSpan
-    , modInfoTopLevelScope
     , moduleName
     , moduleNameString
     , moduleUnit
@@ -480,7 +479,7 @@ import GHC.Hs                         as Ghc
 import GHC.HsToCore.Expr              as Ghc
     ( dsLExpr )
 import GHC.Iface.Binary               as Ghc
-    ( TraceBinIFace(QuietBinIFace), getWithUserData, putWithUserData )
+    ( TraceBinIFace(QuietBinIFace), CompressionIFace(SafeExtraCompression), getWithUserData, putWithUserData )
 import GHC.Iface.Errors.Ppr            as Ghc
     ( missingInterfaceErrorDiagnostic )
 import GHC.Iface.Load                 as Ghc
@@ -490,7 +489,7 @@ import GHC.Iface.Load                 as Ghc
     )
 import GHC.Rename.Expr                as Ghc (rnLExpr)
 import GHC.Rename.Names               as Ghc
-    ( renamePkgQual
+    ( hscRenamePkgQual
     )
 import GHC.Tc.Errors.Types            as Ghc
     ( mkTcRnUnknownMessage )
@@ -759,7 +758,9 @@ import GHC.Unit.Finder                as Ghc
     , findImportedModule
     )
 import GHC.Unit.Home.ModInfo          as Ghc
-    ( HomePackageTable, HomeModInfo(hm_iface), lookupHpt )
+    ( HomeModInfo(hm_iface) )
+import GHC.Unit.Home.PackageTable     as Ghc
+    ( HomePackageTable, lookupHpt )
 import GHC.Unit.Module                as Ghc
     ( GenWithIsBoot(gwib_isBoot, gwib_mod)
     , IsBootInterface(NotBoot, IsBoot)

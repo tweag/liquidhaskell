@@ -109,7 +109,8 @@ configToRedundantDependencies env cfg = do
 
     lookupLiquidBaseModule :: ModuleName -> IO (Maybe StableModule)
     lookupLiquidBaseModule mn = do
-      res <- findImportedModule env mn (renamePkgQual (hsc_unit_env env) mn (Just "liquidhaskell"))
+      pkgQual <- hscRenamePkgQual env mn (Just "liquidhaskell")
+      res <- findImportedModule env mn pkgQual
       case res of
         Found _ mdl -> pure $ Just (toStableModule mdl)
         _           -> pure Nothing
