@@ -421,6 +421,9 @@ import GHC.Driver.Config.Diagnostic as Ghc
     , initDsMessageOpts
     , initIfaceMessageOpts
     )
+import GHC.Driver.Config.Finder       as Ghc
+    ( initFinderOpts
+    )
 import GHC.Driver.Plugins             as Ghc
     ( ParsedResult(..)
     )
@@ -461,9 +464,11 @@ import GHC.Core.Opt.OccurAnal         as Ghc
 import GHC.Core.TyCo.FVs              as Ghc (tyCoVarsOfCo, tyCoVarsOfType)
 import GHC.Driver.Backend             as Ghc (interpreterBackend)
 import GHC.Driver.Env                 as Ghc
-    ( HscEnv(hsc_NC, hsc_unit_env, hsc_dflags, hsc_plugins)
+    ( HscEnv(hsc_NC, hsc_unit_env, hsc_dflags, hsc_FC, hsc_plugins)
     , Hsc
+    , hsc_home_unit_maybe
     , hscSetFlags, hscUpdateFlags
+    , hscUnitIndexQuery
     )
 import GHC.Driver.Main                as Ghc
     ( hscDesugar )
@@ -747,7 +752,7 @@ import GHC.Types.Var.Set              as Ghc
     , unitVarSet
     )
 import GHC.Unit.Env                   as Ghc
-    ( UnitEnv(ue_eps), ue_hpt )
+    ( UnitEnv(ue_eps), ue_hpt, ue_units )
 import GHC.Unit.External              as Ghc
     ( ExternalPackageState (eps_ann_env)
     , ExternalUnitCache(euc_eps)
@@ -756,6 +761,7 @@ import GHC.Unit.Finder                as Ghc
     ( FindResult(Found, NoPackage, FoundMultiple, NotFound)
     , findExposedPackageModule
     , findImportedModule
+    , findPluginModule
     )
 import GHC.Unit.Home.ModInfo          as Ghc
     ( HomeModInfo(hm_iface) )
